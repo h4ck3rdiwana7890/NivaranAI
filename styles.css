@@ -1,0 +1,395 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f3f4f6;
+  color: #1f2937;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.mono { font-family: "Courier New", Courier, monospace; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+a.skip-link {
+  position: absolute;
+  left: -999px;
+  background: #8e0b74;
+  color: #ffffff;
+  padding: 8px 14px;
+  z-index: 100;
+  font-weight: bold;
+}
+a.skip-link:focus { left: 10px; top: 10px; }
+
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid #163b7a;
+  outline-offset: 2px;
+}
+
+.gov-top-strip {
+  background: #f8f9fa;
+  border-bottom: 1px solid #d1d5db;
+  font-size: 11.5px;
+  color: #1f2937;
+  padding: 5px 0;
+}
+.container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+.flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.site-header {
+  background: #ffffff;
+  padding: 14px 0;
+  border-bottom: 1px solid #d1d5db;
+}
+.portal-title {
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 28px;
+  font-weight: bold;
+  color: #163b7a;
+  line-height: 1.15;
+}
+.portal-title .red-i {
+  color: #b91c1c;
+  padding: 0 2px;
+}
+.portal-subtitle {
+  font-size: 12px;
+  color: #374151;
+  margin-top: 3px;
+  font-weight: bold;
+}
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.lang-select {
+  padding: 6px 10px;
+  border: 1px solid #6b7280;
+  border-radius: 3px;
+  background: #ffffff;
+  font-size: 12px;
+  color: #111827;
+  width: auto;
+}
+.api-pill {
+  padding: 6px 12px;
+  border: 1px solid #92400e;
+  background: #fef3c7;
+  color: #78350f;
+  font-size: 11.5px;
+  font-weight: bold;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.api-pill.connected {
+  border-color: #166534;
+  background: #dcfce7;
+  color: #14532d;
+}
+
+.main-nav {
+  background-color: #8e0b74;
+}
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+}
+.nav-btn {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  padding: 11px 16px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+.nav-btn:hover { background-color: #70095c; }
+.nav-btn.active { background-color: #580748; text-decoration: underline; }
+
+.page-box {
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  margin: 16px auto 24px;
+  padding: 16px;
+}
+
+.olive-banner {
+  background-color: #5c5314;
+  color: #ffffff;
+  padding: 9px 14px;
+  font-size: 14.5px;
+  font-weight: bold;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.banner-meta {
+  font-size: 11.5px;
+  font-weight: normal;
+}
+
+.red-notice {
+  color: #991b1b;
+  font-weight: bold;
+  font-size: 12px;
+  text-align: right;
+  margin-bottom: 10px;
+  border-bottom: 1px dashed #d1d5db;
+  padding-bottom: 6px;
+}
+.info-links {
+  font-size: 12px;
+  color: #991b1b;
+  font-weight: bold;
+  margin-bottom: 14px;
+}
+.info-links span { color: #1e40af; }
+
+.kpi-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 16px;
+  background: #f9fafb;
+}
+.kpi-table td {
+  border: 1px solid #cbd5e1;
+  padding: 10px 12px;
+  width: 25%;
+  vertical-align: top;
+}
+.kpi-label { font-size: 11px; color: #374151; font-weight: bold; text-transform: uppercase; }
+.kpi-val { font-size: 20px; font-weight: bold; color: #163b7a; margin-top: 2px; }
+.kpi-val-danger { color: #991b1b; }
+.kpi-val-success { color: #166534; }
+.kpi-sub { font-size: 11px; color: #166534; font-weight: bold; }
+.kpi-sub-danger { color: #991b1b; }
+
+.portal-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 18px;
+}
+.box-card {
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+}
+.box-header {
+  background: #e5e7eb;
+  border-bottom: 1px solid #cbd5e1;
+  padding: 8px 12px;
+  font-weight: bold;
+  color: #163b7a;
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.header-hint { font-size: 11px; color: #374151; }
+.engine-status { font-size: 11px; color: #166534; }
+.box-body { padding: 12px; }
+
+.preset-bar {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  padding: 8px;
+  margin-bottom: 12px;
+}
+.preset-title { font-size: 11px; font-weight: bold; color: #1f2937; margin-bottom: 6px; }
+.preset-btn {
+  background: #ffffff;
+  border: 1px solid #6b7280;
+  padding: 5px 9px;
+  font-size: 11.5px;
+  color: #163b7a;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 2px 3px 2px 0;
+  border-radius: 2px;
+}
+.preset-btn:hover { background: #eff6ff; border-color: #163b7a; }
+
+.form-group { margin-bottom: 10px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+label {
+  display: block;
+  font-weight: bold;
+  font-size: 12px;
+  color: #111827;
+  margin-bottom: 4px;
+}
+.req { color: #b91c1c; }
+select, input[type="text"], input[type="password"], input[type="file"], textarea {
+  width: 100%;
+  padding: 7px 9px;
+  border: 1px solid #6b7280;
+  border-radius: 2px;
+  font-size: 12.5px;
+  color: #111827;
+  background: #ffffff;
+}
+
+.gov-submit-btn {
+  background: #163b7a;
+  color: #ffffff;
+  border: 1px solid #0f2956;
+  padding: 9px 16px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 2px;
+  width: 100%;
+}
+.gov-submit-btn:hover { background: #1e4d9b; }
+.gov-secondary-btn {
+  background: #8e0b74;
+  color: #ffffff;
+  border: none;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+.ledger-wrap { margin-top: 16px; }
+.ledger-title { font-weight: bold; color: #163b7a; margin-bottom: 6px; font-size: 12px; }
+.nic-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11.5px;
+}
+.nic-table th {
+  background: #e5e7eb;
+  border: 1px solid #9ca3af;
+  padding: 6px 8px;
+  text-align: left;
+  color: #111827;
+}
+.nic-table td {
+  border: 1px solid #9ca3af;
+  padding: 6px 8px;
+  vertical-align: top;
+}
+
+.slip-section {
+  border: 1px solid #9ca3af;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  background: #f9fafb;
+}
+.slip-repeat {
+  background: #fef2f2;
+  border-color: #f87171;
+  border-left: 4px solid #b91c1c;
+}
+.slip-root {
+  background: #fffbeb;
+  border-color: #fbbf24;
+  border-left: 4px solid #b45309;
+}
+.slip-lock {
+  background: #f0fdf4;
+  border-color: #4ade80;
+  border-left: 4px solid #166534;
+}
+.slip-heading {
+  font-weight: bold;
+  font-size: 12px;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+.heading-navy { color: #163b7a; }
+.heading-danger { color: #991b1b; }
+.heading-warn { color: #92400e; }
+.heading-success { color: #166534; }
+.slip-text { margin-bottom: 6px; }
+.slip-bold { font-weight: bold; margin-bottom: 6px; }
+.slip-list { padding-left: 18px; }
+.row-gap { margin-bottom: 6px; }
+.mt-14 { margin-top: 14px; }
+.mb-12 { margin-bottom: 12px; }
+
+.tag-repeat {
+  background: #b91c1c;
+  color: #ffffff;
+  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: bold;
+  border-radius: 2px;
+}
+.tag-ok {
+  background: #166534;
+  color: #ffffff;
+  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: bold;
+  border-radius: 2px;
+}
+
+.hidden { display: none !important; }
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  z-index: 999;
+}
+.modal-box {
+  background: #ffffff;
+  border: 2px solid #163b7a;
+  max-width: 560px;
+  width: 100%;
+  padding: 16px;
+}
+.modal-title { font-weight: bold; font-size: 14px; color: #163b7a; margin-bottom: 6px; }
+.modal-desc { font-size: 12px; color: #374151; margin-bottom: 10px; }
+.modal-actions { text-align: right; margin-top: 10px; }
+.prompt-pre {
+  background: #f8fafc;
+  border: 1px solid #9ca3af;
+  padding: 10px;
+  font-size: 11px;
+  white-space: pre-wrap;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.gov-footer {
+  background: #1f2937;
+  color: #f9fafb;
+  text-align: center;
+  padding: 14px;
+  font-size: 11.5px;
+  border-top: 4px solid #8e0b74;
+}
+
+@media (max-width: 820px) {
+  .portal-grid { grid-template-columns: 1fr; }
+  .kpi-table td { display: block; width: 100%; }
+  .form-row { grid-template-columns: 1fr; }
+  .portal-title { font-size: 21px; }
+}
